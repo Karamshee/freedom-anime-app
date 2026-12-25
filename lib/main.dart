@@ -60,7 +60,7 @@ class _CatalogHomePageState extends State<CatalogHomePage> {
       final rawList = data['anime'];
       final List<dynamic> items =
           rawList is List<dynamic> ? rawList : <dynamic>[];
-      final rawAnime = items
+            final rawAnime = items
           .whereType()
           .map((e) => Map<String, dynamic>.from(e))
           .toList();
