@@ -260,6 +260,19 @@ jobs:
           code = '\n'.join(lines).replace('__LT__', LT).replace('__GT__', GT) + '\n'
           Path('lib/main.dart').write_text(code, encoding='utf-8')
           PY
+                - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('android/app/src/main/AndroidManifest.xml')
+          txt = p.read_text(encoding='utf-8')
+          lt, gt = chr(60), chr(62)
+          perm = lt + 'uses-permission android:name="android.permission.INTERNET"/' + gt
+          tag = lt + 'application'
+          if perm not in txt and tag in txt:
+              txt = txt.replace(tag, perm + '\n    ' + tag, 1)
+              p.write_text(txt, encoding='utf-8')
+          PY
+
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
