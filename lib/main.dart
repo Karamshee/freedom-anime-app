@@ -35,7 +35,7 @@ class CatalogHomePage extends StatefulWidget {
 
 class _CatalogHomePageState extends State<CatalogHomePage> {
   Map<String, dynamic>? tutorial;
-    final List> animeList = [];
+  final animeList = >[];
   String query = '';
   bool loading = true;
   String? error;
