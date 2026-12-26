@@ -160,7 +160,7 @@ jobs:
               txt = txt.replace(tag, perm + '\n    ' + tag, 1)
               p.write_text(txt, encoding='utf-8')
           PY
-                - name: Disable lint abort on release build
+      - name: Disable lint abort on release build
         run: |
           python3 - <<'PY'
           from pathlib import Path
