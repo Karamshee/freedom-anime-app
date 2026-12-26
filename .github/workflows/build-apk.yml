@@ -109,7 +109,7 @@ jobs:
                         return NavigationDecision.navigate;
                       }
                       await launchUrl(uri, mode: LaunchMode.externalApplication);
-                      return NavigationDecision.preventDefault;
+                      return NavigationDecision.prevent;
                     },
                   ),
                 )
