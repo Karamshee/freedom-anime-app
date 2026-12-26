@@ -21,8 +21,7 @@ jobs:
           cp pubspec.yaml /tmp/pubspec.yaml.bak
           flutter create --platforms=android --org com.freedom --project-name freedom_anime_catalog .
           cp /tmp/pubspec.yaml.bak pubspec.yaml
-    
-          PY
+  
                 - run: |
           python3 - <<'PY'
           from pathlib import Path
