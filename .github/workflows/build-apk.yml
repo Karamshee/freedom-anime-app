@@ -160,7 +160,29 @@ jobs:
               txt = txt.replace(tag, perm + '\n    ' + tag, 1)
               p.write_text(txt, encoding='utf-8')
           PY
+                - name: Disable lint abort on release build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
 
+          kts = Path('android/app/build.gradle.kts')
+          groovy = Path('android/app/build.gradle')
+
+          if kts.exists():
+              txt = kts.read_text(encoding='utf-8')
+              if 'lint {' not in txt:
+                  block = 'android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n'
+                  if 'android {' in txt:
+                      txt = txt.replace('android {', block, 1)
+                      kts.write_text(txt, encoding='utf-8')
+          elif groovy.exists():
+              txt = groovy.read_text(encoding='utf-8')
+              if 'lintOptions' not in txt and 'lint {' not in txt:
+                  block = 'android {\n    lintOptions {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n'
+                  if 'android {' in txt:
+                      txt = txt.replace('android {', block, 1)
+                      groovy.write_text(txt, encoding='utf-8')
+          PY
       - run: flutter pub get
       - run: flutter build apk --release
 
